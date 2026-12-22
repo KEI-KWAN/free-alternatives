@@ -15,6 +15,8 @@
 | 一つのツールのコード、追跡、既知の脆弱性を確認 | `/free-alternatives BleachBit -d` |
 | ヘルプ | `/free-alternatives -h` |
 
+同じチャットで一度使ったあとは、オプションを付ければ `BleachBit -d` のようにコマンドを省略できます。新しいチャットでは、もう一度 `/free-alternatives` から始めてください。
+
 ## 選ぶ基準
 
 - 個人利用が無料で、主要機能に期間制限がない
