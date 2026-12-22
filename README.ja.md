@@ -1,6 +1,6 @@
 # free-alternatives
 
-[English](README.md) | 日本語
+[English](README.md) | 日本語 | [繁體中文](README.zh-Hant.md)
 
 ツール名やアプリの種類を渡すと、GitHub から無料の代替を探して比較表で返すエージェントスキルです。気になったツールは、コードと既知の脆弱性も確認できます。
 
@@ -39,8 +39,26 @@ cp -r free-alternatives/skills/free-alternatives ~/.claude/skills/
 
 `skills/free-alternatives` フォルダーを ZIP にして、スキルの設定画面からアップロードします。
 
+### その他の AI エージェント
+
+共通の `SKILL.md` 形式を使っているため、Codex、Cursor、Gemini CLI、GitHub Copilot などにもインストールできます。Node.js を入れた環境で次を実行します。
+
+```bash
+npx skills add KEI-KWAN/free-alternatives
+```
+
+`skills/free-alternatives` フォルダーを、お使いのエージェントのスキル用フォルダーにコピーする方法もあります。
+
+| エージェント | 最初の入力 |
+|---|---|
+| Claude Code、Cursor | `/free-alternatives Notion` |
+| Codex | `$free-alternatives Notion` |
+| その他 | 「free-alternatives を使って Notion の代替を探して」と言葉で頼む |
+
 ## 必要なもの
 
+- ターミナルのコマンド実行と Web 検索ができる AI エージェント
+- Bash シェル。Windows では Git Bash または WSL（Windows Subsystem for Linux、Windows 上の Linux 環境）を使います
 - `gh`：GitHub CLI（Command Line Interface、コマンドラインインターフェース）、ログイン済み。ない場合は Web 検索で代用します
 - `curl`
 - `-d` を使う場合：`git` と `rg`（ripgrep）

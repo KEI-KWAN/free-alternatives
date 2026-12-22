@@ -1,6 +1,6 @@
 # free-alternatives
 
-English | [日本語](README.ja.md)
+English | [日本語](README.ja.md) | [繁體中文](README.zh-Hant.md)
 
 An agent skill that takes a tool name or app type, finds free alternatives on GitHub, and returns them in a comparison table. For any tool that interests you, it can also check the code and known vulnerabilities.
 
@@ -39,8 +39,26 @@ cp -r free-alternatives/skills/free-alternatives ~/.claude/skills/
 
 Zip the `skills/free-alternatives` folder and upload it from the skill settings screen.
 
+### Other AI agents
+
+The skill uses the open `SKILL.md` format, so it can also be installed in agents such as Codex, Cursor, Gemini CLI and GitHub Copilot. With Node.js installed, run:
+
+```bash
+npx skills add KEI-KWAN/free-alternatives
+```
+
+You can also copy the `skills/free-alternatives` folder into your agent's skills folder.
+
+| Agent | First input |
+|---|---|
+| Claude Code, Cursor | `/free-alternatives Notion` |
+| Codex | `$free-alternatives Notion` |
+| Others | Ask in words: "Use free-alternatives to find alternatives to Notion" |
+
 ## Requirements
 
+- An AI agent that can run terminal commands and search the web
+- A Bash shell. On Windows, use Git Bash or WSL (Windows Subsystem for Linux)
 - `gh`: GitHub CLI (Command Line Interface), signed in. Without it, the skill uses web search instead
 - `curl`
 - For `-d`: `git` and `rg` (ripgrep)
