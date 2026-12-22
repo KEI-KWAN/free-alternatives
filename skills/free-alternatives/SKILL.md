@@ -65,9 +65,9 @@ The table, most stars first, then the one-line tip. No introduction, notes, summ
 | Item | [Tool A](https://github.com/owner/a) | [Tool B](https://github.com/owner/b) |
 |---|---|---|
 | ⭐ Stars | 36,449 (avg 15/day) | 7,477 (avg 51/day, rising fast) |
-| Best for | | |
-| OS | | |
-| <core feature> | ✅ | ❌ |
+| Best for | Main reason to pick it | Main reason to pick it |
+| OS | Windows, macOS, Linux | Windows |
+| [core feature, one row each] | ✅ | ❌ |
 | Free for | Personal and business | Personal only |
 | Safety | ❓ Not checked | ⚠️ Reason |
 
@@ -100,7 +100,7 @@ bash scan.sh owner/name
 
 Hits show where to look, not what is wrong: "telemetry" may be a cleaner's rule or a GPU reading. Open only the relevant lines with `rg -n -C3`, not whole files. Settle what is sent, to whom, when, and whether it can be turned off. Read the network and update code even without a tracking hit, since IDs are often attached to update checks.
 
-Then search the web for "<name> CVE security advisory". A fixed CVE (Common Vulnerabilities and Exposures) is not a fault; give the minimum safe version.
+Then search the web for `<name> CVE security advisory`. A fixed CVE (Common Vulnerabilities and Exposures) is not a fault; give the minimum safe version.
 
 Verdict:
 - ❌ Avoid: malicious-looking code, default-on third-party tracking, or an unfixed serious vulnerability
@@ -113,9 +113,9 @@ Return only this table:
 |---|---|
 | Verdict | ✅ / ⚠️ / ❌ and the main reason |
 | Connections | What is sent, to whom, when, how to turn it off |
-| Tracking | |
-| Risky code | |
-| Bundled binaries | |
+| Tracking | Analytics or IDs found, on by default or opt-in, or "none found" |
+| Risky code | What it does and where, or "none found" |
+| Bundled binaries | File names and origin, or "none found" |
 | Known vulnerabilities | CVE number and minimum safe version, or "no public CVE found" |
 | Not checked | Installer files, dependencies, anything left unread |
 
