@@ -15,7 +15,7 @@ An agent skill that takes a tool name or app type, finds free alternatives on Gi
 | Check one tool's code, tracking and known vulnerabilities | `/free-alternatives BleachBit -d` |
 | Help | `/free-alternatives -h` |
 
-After the first use in a chat, you can leave out the command when you add an option, for example `BleachBit -d`. In a new chat, start with `/free-alternatives` again.
+After the first use in a chat, you can leave out the command when you add an option, for example `BleachBit -d`. You can also use a tool's number in the latest comparison table, such as `1 -d` or `2 -d`. In a new chat, start with `/free-alternatives` again.
 
 ## Selection criteria
 
