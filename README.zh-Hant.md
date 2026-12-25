@@ -2,7 +2,7 @@
 
 [English](README.md) | [日本語](README.ja.md) | 繁體中文
 
-這是一個 AI 代理技能。輸入工具名稱或應用程式類型，它就會在 GitHub 尋找免費替代品，並以比較表列出。對於您感興趣的工具，它也可以檢查程式碼和已知漏洞。
+這是一個 AI 代理技能。輸入工具名稱或應用程式類型，它就會在 GitHub 尋找免費替代品，並以比較表列出。對於您感興趣的工具，它也可以檢查程式碼和已知漏洞，並為您安裝。
 
 ## 使用方法
 
@@ -13,9 +13,16 @@
 | 只顯示商業使用也免費的工具 | `/free-alternatives Notion -b` |
 | 更改顯示數量（預設最多 5 個） | `/free-alternatives Notion 8` |
 | 檢查一個工具的程式碼、追蹤和已知漏洞 | `/free-alternatives BleachBit -d` |
+| 安裝應用程式、代理技能、MCP（Model Context Protocol）伺服器或外掛程式 | `/free-alternatives BleachBit -install` |
 | 說明 | `/free-alternatives -h` |
 
-在同一個對話使用過一次後，只要加上參數，就可以省略指令，例如 `BleachBit -d`。您也可以使用最近一個比較表的編號，例如 `1 -d` 或 `2 -d`。開啟新對話時，請再次由 `/free-alternatives` 開始。
+在同一個對話使用過一次後，只要加上參數，就可以省略指令，例如 `BleachBit -d`。您也可以使用最近一個比較表的編號，例如 `1 -d` 或 `2 -install`。開啟新對話時，請再次由 `/free-alternatives` 開始。
+
+### 使用 `-install` 安裝
+
+代理會先檢查您是否已有該工具，然後閱讀其 GitHub README 的安裝步驟，進行安裝並驗證結果。您也可以用 GitHub 網址代替工具名稱。
+
+如果需要您選擇、需要先安裝其他工具，或步驟需要您批准（例如管理員權限或覆寫設定），代理會列出選項並等候您回覆。API 金鑰和密碼由您自行輸入，不會在對話中索取。
 
 ## 挑選標準
 
@@ -62,10 +69,12 @@ npx skills add KEI-KWAN/free-alternatives
 - `gh`：已登入的 GitHub CLI（Command Line Interface，命令列介面）。如果沒有，技能會改用網絡搜尋
 - `curl`
 - 使用 `-d` 時：`git` 和 `rg`（ripgrep）
+- 使用 `-install` 時：該工具本身所需的項目。如有欠缺，會在安裝前列出
 
 ## 注意事項
 
 - `-d` 是只讀取原始碼的靜態檢查，並非完整審計，也不包括已發佈的安裝檔和依賴套件。
+- `-install` 不會執行完整的 `-d` 檢查。對於不熟悉的工具，請先執行 `-d`。
 - 結果由 AI（Artificial Intelligence，人工智能）產生。採用工具前，請同時查閱官方資料。
 
 ## 授權
